@@ -1,0 +1,7 @@
+# lixo de sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# nada de node aqui: o site e estatico
+node_modules/
