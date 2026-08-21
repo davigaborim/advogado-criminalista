@@ -17,8 +17,11 @@ advogado-criminalista/
 ├── css/style.css               design system + todas as seções
 ├── js/main.js                  scroll, holofote, parallax, menu, FAQ, formulário
 ├── js/cenas.js                 as três cenas 3D (módulo ES)
+├── models/estatua-justica.glb  a estátua (1,3 MB, carregada sob demanda)
 ├── vendor/three.module.min.js  Three.js r180
 ├── vendor/three.core.min.js    (o módulo acima importa este — não apagar)
+├── vendor/GLTFLoader.js        carrega o .glb
+├── vendor/BufferGeometryUtils.js  (o GLTFLoader importa uma função daqui)
 ├── images/                     fotos e textura
 └── favicon.svg
 ```
@@ -63,7 +66,11 @@ domínio quanto numa subpasta (`usuario.github.io/repo/`). Não há build.
   não precisa de Node, PHP nem banco.
 
 A única coisa que sai para a rede é o Google Fonts no `<head>`. O resto
-(inclusive o Three.js) é servido da própria pasta.
+(inclusive o Three.js e a estátua) é servido da própria pasta.
+
+O `.glb` da estátua tem 1,3 MB e **só é baixado quando a seção se aproxima**
+(`IntersectionObserver` com `rootMargin: 900px`), então não disputa banda com
+o hero. Quem abre a página e não rola nunca paga por ele.
 
 ---
 
@@ -151,20 +158,21 @@ nada no resto da página.
 
 ### As três cenas 3D — `js/cenas.js`
 
-Não há modelo `.glb` para baixar: tudo é **modelado em código**. O ambiente de
-reflexo (o "estúdio" que dá brilho ao metal) é um `<canvas>` 2D desenhado na
-hora e convertido em mapa equiretangular.
+O martelo e a aura são **modelados em código**; a estátua vem de um `.glb`
+(ver abaixo). O ambiente de reflexo (o "estúdio" que dá brilho ao metal) é um
+`<canvas>` 2D desenhado na hora e convertido em mapa equiretangular.
 
 - **`cenaMartelo()`** — martelo deitado, cabeça à esquerda, com capitéis
   moldurados, faixas de contas, filetes, virola e pomo em ouro. A luz âmbar
   atrás dele **acompanha o cursor pela tela inteira** (`window.__ponteiro`,
   normalizado pelo hero e não pela peça). O clarão largo é CSS (`.hero__luz`);
   o `<canvas>` leva máscara radial para a borda não virar um retângulo.
-- **`cenaJustica()`** — estátua em bronze que **gira conforme o scroll**: para
-  um lado descendo, para o outro subindo. O giro sai da *posição* do scroll, não
-  da direção, então voltar a página desfaz o giro pelo mesmo caminho. A âncora
-  (`medirAncora()`) deixa a peça de frente quando a seção está no meio da tela.
-  O fadeout da base é `mask-image` no `<canvas>`.
+- **`cenaJustica()`** — esta **não** é modelada em código: carrega
+  `models/estatua-justica.glb`. Ela **gira conforme o scroll**: para um lado
+  descendo, para o outro subindo. O giro sai da *posição* do scroll, não da
+  direção, então voltar a página desfaz o giro pelo mesmo caminho. A âncora
+  (`medirAncora()`) deixa a peça no ângulo de repouso quando a seção está no
+  meio da tela. O fadeout da base é `mask-image` no `<canvas>`.
 - **`cenaAura()`** — plano único com shader próprio, atrás do retrato do
   advogado: três camadas de onda em velocidades diferentes, filamentos de ouro
   e grão para não fazer faixa em tela de 8 bits.
@@ -172,19 +180,27 @@ hora e convertido em mapa equiretangular.
 Ambas param de desenhar quando saem da tela (`IntersectionObserver`), e
 `prefers-reduced-motion` desliga flutuação, giro e parallax.
 
-### Por que a estátua é "tecida" e não uma pilha de esferas
+### A estátua: modelo pronto, não geometria em código
 
-A primeira versão empilhava `SphereGeometry` e `TorusGeometry` e ficava com cara
-de boneco de neve. Agora manto, torso e cabeça são **um casco contínuo**
-costurado a partir de anéis (`tecer()` + `corpoTorneado()`): cada anel é uma
-elipse cujo raio é modulado pelo ângulo, e é essa modulação que esculpe as
-dobras do pano. Braços usam `membro()`, que varre uma curva Catmull-Rom com raio
-variável. Nada de primitivas se cruzando — por isso não aparece emenda quando a
-peça gira 360°.
+Duas tentativas de esculpir a figura em código (primeiro empilhando esferas,
+depois tecendo um casco contínuo a partir de anéis) não passaram no olho do
+cliente. Corpo humano com pano é justamente o caso em que primitiva não chega
+perto — foi trocada por um modelo de verdade.
 
-O rosto e o cabelo são o mesmo truque: `rosto()` empurra o raio para fora só na
-frente (nariz, queixo) e `cachos()` puxa o cabelo para *dentro* da cabeça na
-altura do rosto, o que cria a linha do cabelo sem precisar recortar geometria.
+**Crédito:** *Estátua da Justiça*, de **Lukas Mendonzza**, publicada no
+[3D Warehouse](https://3dwarehouse.sketchup.com/model/c57de797-7e8a-4cd7-9951-e8e05a9d046e)
+em 2020, sob a licença geral do 3D Warehouse.
+
+O arquivo original tem 3,75 MB e 110 malhas separadas. Foi processado antes de
+entrar no repo (achatado num único mesh, vértices soldados, UV e texturas
+descartadas porque o site pinta a peça de bronze): **1,3 MB e 1 chamada de
+desenho**. As normais foram descartadas junto e são recalculadas no
+carregamento (`computeVertexNormals`) — numa peça orgânica a diferença não
+aparece, e economiza 1,8 MB.
+
+> Ao procurar modelo no 3D Warehouse, **conferir se é 3D mesmo**: muita coisa
+> lá é foto recortada num plano. O sinal está na caixa delimitadora — se uma
+> das dimensões é ~0, é recorte e some de perfil.
 
 ---
 
@@ -194,11 +210,16 @@ altura do rosto, o que cria a linha do cabelo sem precisar recortar geometria.
   do CFOAB: sem promessa de resultado, sem depoimento de cliente, sem número de
   causas ganhas. O aviso no rodapé faz parte disso. Ao trocar o texto, manter a
   regra — é o que separa este site de um "site de advogado" que dá problema.
+- **O cabo do martelo sai do MEIO da cabeça, em ângulo reto.** Parece óbvio,
+  mas é fácil errar: modelando a cabeça no torno (eixo Y) e o cabo no mesmo
+  eixo, os dois saem colineares e a peça vira marreta de brinquedo. A cabeça é
+  deitada em Z (`cabeca.rotation.x`) e o cabo mandado para X
+  (`cabo.rotation.z`).
 - **`Math.pow(1 - t, n)` com `t` vindo de divisão.** Se `t` passa de 1 por erro
   de ponto flutuante, a base fica negativa e `Math.pow` devolve **NaN** — um anel
-  inteiro da malha vira NaN, suja o depth buffer e some com braços, balança e
-  espada sem erro nenhum no console além de um aviso de `computeBoundingSphere`.
-  Todo `t` que alimenta `Math.pow` aqui passa por `Math.max(0, Math.min(1, …))`.
+  inteiro da malha vira NaN, suja o depth buffer e some com peças inteiras, sem
+  erro no console além de um aviso de `computeBoundingSphere`. Todo `t` que
+  alimenta `Math.pow` aqui passa por `Math.max(0, Math.min(1, …))`.
 - **`hidden` + `display`.** O CSS tem `[hidden]{display:none !important}` logo no
   topo. Sem isso, `hidden` não segura elementos com `display:flex`/`grid`
   (menu móvel e mensagens de erro).

@@ -479,8 +479,8 @@ body.menu-aberto .marca__sub{ color:var(--gold); }
   height:min(80svh,780px);
   display:block;
   /* o fadeout da base: máscara, não clip-path — clip-path mataria o observer */
-  -webkit-mask-image:linear-gradient(to bottom, #000 58%, rgba(0,0,0,.62) 80%, transparent 99%);
-  mask-image:linear-gradient(to bottom, #000 58%, rgba(0,0,0,.62) 80%, transparent 99%);
+  -webkit-mask-image:linear-gradient(to bottom, #000 72%, rgba(0,0,0,.6) 88%, transparent 100%);
+  mask-image:linear-gradient(to bottom, #000 72%, rgba(0,0,0,.6) 88%, transparent 100%);
 }
 .justica__assinatura{
   position:absolute; z-index:2; bottom:.5rem; left:50%;
