@@ -605,11 +605,11 @@ function cenaJustica() {
     { y: 6.15, rx: 0.44, rz: 0.345, cx: 0.02, cz: 0.04 },
     { y: 6.58, rx: 0.50, rz: 0.385, cx: 0.00, cz: 0.06 },
     { y: 6.98, rx: 0.520, rz: 0.360, cx: 0.00, cz: 0.03 },
-    { y: 7.16, rx: 0.545, rz: 0.340, cx: 0.00, cz: 0.01 },
-    { y: 7.30, rx: 0.500, rz: 0.310, cx: 0.00, cz: 0.00 },
-    { y: 7.44, rx: 0.375, rz: 0.250, cx: 0.00, cz: -0.01 },
-    { y: 7.56, rx: 0.245, rz: 0.190, cx: 0.00, cz: -0.01 },
-    { y: 7.64, rx: 0.160, rz: 0.145, cx: 0.00, cz: -0.01 }
+    { y: 7.18, rx: 0.560, rz: 0.348, cx: 0.00, cz: 0.01 },
+    { y: 7.38, rx: 0.528, rz: 0.322, cx: 0.00, cz: 0.00 },
+    { y: 7.50, rx: 0.396, rz: 0.258, cx: 0.00, cz: -0.01 },
+    { y: 7.59, rx: 0.238, rz: 0.188, cx: 0.00, cz: -0.01 },
+    { y: 7.66, rx: 0.152, rz: 0.142, cx: 0.00, cz: -0.01 }
   ];
 
   /* As dobras do pano: fundas na barra, quase lisas no ombro.
@@ -624,7 +624,7 @@ function cenaJustica() {
       + 0.011 * Math.sin(a * 7 + t * 2.0);
   }
 
-  const geoCorpo = corpoTorneado(perfilCorpo, 0.54, 7.64, 152, 108, dobras,
+  const geoCorpo = corpoTorneado(perfilCorpo, 0.54, 7.66, 152, 108, dobras,
     { fecharBase: true, fecharTopo: true });
 
   /* a barra do manto não é um círculo perfeito: sobe e desce com as dobras */
@@ -688,26 +688,25 @@ function cenaJustica() {
     [[-0.40, 7.16, 0.04], [-0.76, 7.08, 0.11], [-1.06, 7.00, 0.15],
      [-1.32, 7.28, 0.14], [-1.50, 7.78, 0.11], [-1.60, 8.10, 0.08],
      [-1.62, 8.28, 0.06]],
-    [0.170, 0.148, 0.134, 0.140, 0.104, 0.082, 0.078], 26, bronze
+    [0.158, 0.140, 0.128, 0.134, 0.100, 0.080, 0.076], 26, bronze
   );
   estatua.add(bracoErguido);
 
   const bracoBaixo = membro(
     [[0.40, 7.16, 0.04], [0.72, 6.82, 0.12], [0.90, 6.42, 0.19],
      [1.02, 6.00, 0.27], [1.10, 5.62, 0.33], [1.13, 5.32, 0.36]],
-    [0.170, 0.148, 0.136, 0.116, 0.094, 0.086], 26, bronze
+    [0.158, 0.140, 0.130, 0.112, 0.092, 0.084], 26, bronze
   );
   estatua.add(bracoBaixo);
 
-  /* mangas curtas: sem elas o braço vira arame saindo do tronco */
-  estatua.add(membro(
-    [[-0.24, 7.26, 0.02], [-0.62, 7.14, 0.09], [-0.96, 7.04, 0.14]],
-    [0.286, 0.226, 0.126], 30, bronze
-  ));
-  estatua.add(membro(
-    [[0.24, 7.26, 0.02], [0.58, 7.02, 0.09], [0.80, 6.66, 0.15]],
-    [0.286, 0.226, 0.126], 30, bronze
-  ));
+  /* Ombro vestido: uma calota que costura o tronco ao braço. Um cone
+     ao longo do braço deixava a face de baixo na sombra e lia como aba. */
+  [[-0.36, 7.16, 0.04], [0.36, 7.16, 0.04]].forEach((c) => {
+    const ombro = new THREE.Mesh(new THREE.SphereGeometry(0.205, 36, 26), bronze);
+    ombro.scale.set(1.02, 0.90, 0.86);
+    ombro.position.set(c[0], c[1], c[2]);
+    estatua.add(ombro);
+  });
 
   /* mãos */
   estatua.add(membro(
