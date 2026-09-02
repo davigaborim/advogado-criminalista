@@ -47,7 +47,7 @@
     <ul class="nav__lista">
       <li><a href="#justica">Atuação</a></li>
       <li><a href="#advogado">O advogado</a></li>
-      <li><a href="#defesa">Defesa</a></li>
+      <li><a href="#publicacoes">Publicações</a></li>
       <li><a href="#contato">Contato</a></li>
     </ul>
     <a class="btn btn--plantao" href="#contato">
@@ -63,7 +63,8 @@
 <div class="menu-movel" id="menu-movel" hidden>
   <a href="#justica">Atuação</a>
   <a href="#advogado">O advogado</a>
-  <a href="#defesa">Defesa</a>
+  <a href="#publicacoes">Publicações</a>
+  <a href="#perguntas">Perguntas</a>
   <a href="#contato">Plantão 24h</a>
 </div>
 
@@ -191,86 +192,24 @@
     </div>
   </section>
 
-  <!-- ============ 4 · DEFESA ============
-       As primeiras 48 horas e as perguntas, na mesma seção. -->
-  <section class="defesa" id="defesa">
+  <!-- ============ 4 · PUBLICAÇÕES ============
+       Puxadas em tempo de execução do servidor Velo Publica.
+       Ver js/publicacoes.js e LEIA-ME.md > "As publicações". -->
+  <section class="publicacoes" id="publicacoes">
     <div class="secao__cabeca">
-      <p class="secao__marca">§ 04 <i>·</i> Defesa</p>
-      <h2 class="titulo-grande">As primeiras 48 horas<br>e o que perguntam antes de ligar</h2>
-      <p class="lead">À esquerda, o que acontece depois que você liga — nesta ordem, e contra o
-        relógio. À direita, as dúvidas que aparecem em toda primeira conversa.</p>
+      <p class="secao__marca">§ 04 <i>·</i> Publicações</p>
+      <h2 class="titulo-grande">O que escrevemos<br>e o que foi decidido</h2>
+      <p class="lead">Artigos de direito penal e decisões comentadas. Nenhum caso do escritório
+        aparece com nome, número de processo ou resultado prometido — o sigilo vale aqui também.</p>
     </div>
 
-    <div class="defesa__grade">
-      <ol class="passos">
-        <li class="passo reveal">
-          <span class="passo__hora">00h00</span>
-          <h3>A ligação</h3>
-          <p>Atendemos a qualquer hora. Na primeira conversa levantamos o essencial: o que aconteceu,
-            quem está preso e em qual delegacia.</p>
-        </li>
-        <li class="passo reveal">
-          <span class="passo__hora">00h30</span>
-          <h3>Contato com a autoridade</h3>
-          <p>Localizamos o procedimento, falamos com o plantão policial e garantimos o direito ao
-            silêncio e à assistência do advogado no interrogatório.</p>
-        </li>
-        <li class="passo reveal">
-          <span class="passo__hora">até 24h</span>
-          <h3>Audiência de custódia</h3>
-          <p>Acompanhamos a apresentação ao juiz e requeremos o relaxamento da prisão ou a
-            liberdade provisória, com ou sem fiança.</p>
-        </li>
-        <li class="passo reveal">
-          <span class="passo__hora">48h</span>
-          <h3>Habeas corpus, se necessário</h3>
-          <p>Mantida a prisão sem fundamento idôneo, o HC é impetrado no tribunal — com pedido
-            de liminar protocolado no mesmo dia.</p>
-        </li>
-        <li class="passo reveal">
-          <span class="passo__hora">depois</span>
-          <h3>A defesa escrita</h3>
-          <p>Resposta à acusação, produção de prova, alegações finais e recursos.
-            É aqui que o processo é efetivamente ganho ou perdido.</p>
-        </li>
-      </ol>
+    <div class="publicacoes__miolo">
+      <ol class="pubs" data-pubs data-limite="3" hidden></ol>
 
-      <div class="faq">
-        <details class="faq__item">
-          <summary><span>Fui intimado a depor. Preciso levar advogado?</span></summary>
-          <div class="faq__resposta"><p>Sim. Um depoimento prestado como testemunha pode se transformar em investigação
-            contra você em poucos minutos. O advogado não impede o depoimento — ele garante que a intimação seja válida,
-            que o direito ao silêncio seja respeitado e que o termo reflita o que foi realmente dito.</p></div>
-        </details>
-        <details class="faq__item">
-          <summary><span>Meu parente foi preso em flagrante. O que faço agora?</span></summary>
-          <div class="faq__resposta"><p>Ligue imediatamente e tenha em mãos: nome completo, para onde ele foi levado e,
-            se souber, o motivo da prisão. O prazo para a audiência de custódia é de 24 horas — é a primeira e a melhor
-            chance de responder ao processo em liberdade.</p></div>
-        </details>
-        <details class="faq__item">
-          <summary><span>Quanto custa uma defesa criminal?</span></summary>
-          <div class="faq__resposta"><p>Depende da fase do processo, da complexidade e da comarca. Os honorários seguem a
-            Tabela da OAB/MS e são fechados por escrito antes de qualquer trabalho, com valor total e formas de pagamento.
-            A primeira conversa, para entender o caso, não é cobrada.</p></div>
-        </details>
-        <details class="faq__item">
-          <summary><span>Vocês garantem que eu não vou ser preso?</span></summary>
-          <div class="faq__resposta"><p>Não. Nenhum advogado sério garante resultado — e o Código de Ética da advocacia
-            proíbe essa promessa. O que se garante é o trabalho: prazo cumprido, tese sustentada, recurso interposto e
-            cliente informado de cada movimentação do processo.</p></div>
-        </details>
-        <details class="faq__item">
-          <summary><span>O atendimento é realmente sigiloso?</span></summary>
-          <div class="faq__resposta"><p>Sim. O sigilo profissional é dever legal e inviolável (Estatuto da Advocacia,
-            art. 7º). Nada do que for dito é compartilhado, e nenhum caso do escritório é usado como exemplo,
-            conteúdo ou propaganda.</p></div>
-        </details>
-        <details class="faq__item">
-          <summary><span>Atendem fora de Campo Grande?</span></summary>
-          <div class="faq__resposta"><p>Sim, em todo o Mato Grosso do Sul, com deslocamento para audiências no interior.
-            Fora do Estado, atuamos com correspondentes de confiança, sempre sob acompanhamento direto do escritório.</p></div>
-        </details>
+      <p class="pubs__estado" data-pubs-estado>Carregando as publicações…</p>
+
+      <div class="publicacoes__rodape" data-pubs-rodape hidden>
+        <a class="btn btn--tinta" href="publicacoes.html">Ver todas as publicações</a>
       </div>
     </div>
   </section>
@@ -321,6 +260,57 @@
       </form>
     </div>
   </section>
+
+  <!-- ============ 6 · PERGUNTAS ============
+       Fecham a página, dentro da faixa escura que começa no contato. -->
+  <section class="perguntas" id="perguntas">
+    <div class="perguntas__interno">
+      <div class="perguntas__cabeca">
+        <p class="secao__marca secao__marca--claro">§ 06 <i>·</i> Perguntas</p>
+        <h2 class="titulo-grande">O que perguntam<br>antes de ligar</h2>
+        <p class="lead">As dúvidas que aparecem em toda primeira conversa — respondidas aqui
+          para você não precisar gastar a ligação com elas.</p>
+      </div>
+
+      <div class="faq">
+          <details class="faq__item">
+            <summary><span>Fui intimado a depor. Preciso levar advogado?</span></summary>
+            <div class="faq__resposta"><p>Sim. Um depoimento prestado como testemunha pode se transformar em investigação
+              contra você em poucos minutos. O advogado não impede o depoimento — ele garante que a intimação seja válida,
+              que o direito ao silêncio seja respeitado e que o termo reflita o que foi realmente dito.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><span>Meu parente foi preso em flagrante. O que faço agora?</span></summary>
+            <div class="faq__resposta"><p>Ligue imediatamente e tenha em mãos: nome completo, para onde ele foi levado e,
+              se souber, o motivo da prisão. O prazo para a audiência de custódia é de 24 horas — é a primeira e a melhor
+              chance de responder ao processo em liberdade.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><span>Quanto custa uma defesa criminal?</span></summary>
+            <div class="faq__resposta"><p>Depende da fase do processo, da complexidade e da comarca. Os honorários seguem a
+              Tabela da OAB/MS e são fechados por escrito antes de qualquer trabalho, com valor total e formas de pagamento.
+              A primeira conversa, para entender o caso, não é cobrada.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><span>Vocês garantem que eu não vou ser preso?</span></summary>
+            <div class="faq__resposta"><p>Não. Nenhum advogado sério garante resultado — e o Código de Ética da advocacia
+              proíbe essa promessa. O que se garante é o trabalho: prazo cumprido, tese sustentada, recurso interposto e
+              cliente informado de cada movimentação do processo.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><span>O atendimento é realmente sigiloso?</span></summary>
+            <div class="faq__resposta"><p>Sim. O sigilo profissional é dever legal e inviolável (Estatuto da Advocacia,
+              art. 7º). Nada do que for dito é compartilhado, e nenhum caso do escritório é usado como exemplo,
+              conteúdo ou propaganda.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><span>Atendem fora de Campo Grande?</span></summary>
+            <div class="faq__resposta"><p>Sim, em todo o Mato Grosso do Sul, com deslocamento para audiências no interior.
+              Fora do Estado, atuamos com correspondentes de confiança, sempre sob acompanhamento direto do escritório.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="rodape">
@@ -344,8 +334,9 @@
     <nav class="rodape__links" aria-label="Rodapé">
       <a href="#justica">Atuação</a>
       <a href="#advogado">O advogado</a>
-      <a href="#defesa">Defesa</a>
+      <a href="#publicacoes">Publicações</a>
       <a href="#contato">Contato</a>
+      <a href="#perguntas">Perguntas</a>
     </nav>
   </div>
 
@@ -362,6 +353,7 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.2 8.2 0 0 1 5.83 2.42 8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.24-.86.84-.86 2.05s.88 2.38 1 2.54c.12.17 1.73 2.64 4.19 3.7.59.25 1.04.4 1.4.52.59.19 1.12.16 1.55.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
 </a>
 
+<script src="js/publicacoes.js" defer></script>
 <script src="js/main.js" defer></script>
 <script type="module" src="js/cenas.js"></script>
 </body>

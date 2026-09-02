@@ -13,9 +13,12 @@ Estático puro: HTML + CSS + JS, sem build, sem framework, sem backend.
 
 ```
 advogado-criminalista/
-├── index.html                  página inteira (todo o conteúdo está aqui)
+├── index.html                  a home inteira
+├── publicacoes.html            lista de todas as publicações, com filtro
+├── publicacao.html             lê uma publicação (?p=slug)
 ├── css/style.css               design system + todas as seções
 ├── js/main.js                  scroll, holofote, parallax, menu, FAQ, formulário
+├── js/publicacoes.js           busca os textos no servidor (as 3 telas)
 ├── js/cenas.js                 as três cenas 3D (módulo ES)
 ├── models/estatua-justica.glb  a estátua (1,3 MB, carregada sob demanda)
 ├── vendor/three.module.min.js  Three.js r180
@@ -33,8 +36,14 @@ advogado-criminalista/
 | — | `.hero` | martelo 3D, título, botões |
 | 01 / 02 | `.justica` | estátua no centro; escritório à esquerda, áreas de atuação à direita |
 | 03 | `.advogado` | faixa escura, retrato e credenciais sobre a malha de luz |
-| 04 | `.defesa` | as primeiras 48 horas **e** as perguntas, lado a lado |
+| 04 | `.publicacoes` | as 3 últimas, puxadas do servidor → `publicacoes.html` |
 | 05 | `.plantao` | telefone, endereço e formulário → WhatsApp |
+| 06 | `.perguntas` | as seis dúvidas, fechando a página dentro do escuro |
+
+A alternância de fundo é o que dá o ritmo: escuro (hero) → claro (justiça) →
+escuro (advogado) → claro (publicações) → **escuro até o fim** (contato,
+perguntas, rodapé). O `.perguntas` é escuro justamente para não abrir uma
+sexta virada de cor a três telas do fim.
 
 A `.justica` é uma seção de **265vh** com um painel `position:sticky` dentro:
 a estátua fica parada no meio da tela enquanto as duas colunas de texto passam,
@@ -56,7 +65,9 @@ python -m http.server 4173
 
 ## Publicar
 
-É site estático: sobe direto no GitHub Pages, Netlify ou Hostinger.
+É site estático: sobe direto no GitHub Pages, Netlify ou Hostinger. **Não
+gasta vaga de aplicação** — as publicações vêm de um servidor que é
+compartilhado entre os clientes (ver "As publicações", abaixo).
 Todos os caminhos são **relativos**, então funciona tanto na raiz de um
 domínio quanto numa subpasta (`usuario.github.io/repo/`). Não há build.
 
@@ -65,8 +76,8 @@ domínio quanto numa subpasta (`usuario.github.io/repo/`). Não há build.
 - **Hostinger** — arrastar o conteúdo da pasta para `public_html/`. É só isso;
   não precisa de Node, PHP nem banco.
 
-A única coisa que sai para a rede é o Google Fonts no `<head>`. O resto
-(inclusive o Three.js e a estátua) é servido da própria pasta.
+Sai para a rede o Google Fonts no `<head>` e o servidor de publicações. O
+resto (inclusive o Three.js e a estátua) é servido da própria pasta.
 
 O `.glb` da estátua tem 1,3 MB e **só é baixado quando a seção se aproxima**
 (`IntersectionObserver` com `rootMargin: 900px`), então não disputa banda com
@@ -88,7 +99,8 @@ o hero. Quem abre a página e não rola nunca paga por ele.
 | `contato@azevedolima.adv.br` | § 05 |
 | Endereço e expediente | § 05, bloco `.plantao__meta` |
 | Áreas de atuação | § 02, lista `.areas` (coluna direita da estátua) |
-| Perguntas frequentes | § 04, blocos `<details class="faq__item">` |
+| Perguntas frequentes | § 06, blocos `<details class="faq__item">` |
+| Servidor e slug das publicações | `CONFIG` no topo de `js/publicacoes.js` |
 
 O número do WhatsApp aparece em **três** lugares. O do `js/main.js`
 (`var NUMERO = '5567999990000'`) é o que o formulário usa para montar a mensagem.
@@ -129,7 +141,84 @@ Tudo mora no `:root` do topo do arquivo:
 Fontes: **Bodoni Moda** (títulos) e **Archivo** (texto e rótulos), via Google Fonts
 no `<head>`. Trocar as duas de uma vez — a página inteira referencia só essas duas.
 
+> **Nunca travar o eixo `opsz` da Bodoni.** Ela é variável em `opsz 6..96`, e
+> os desenhos das duas pontas não são o mesmo desenho em outro corpo: em
+> `opsz 96` o fio fino é o mais fino que a família tem, porque foi feito pra
+> ser lido a 100px; em `opsz 12` ele é engrossado de propósito.
+>
+> O CSS travava `font-variation-settings:"opsz" 96` (e 88, 60, 40, 26, 22…)
+> em cada título. No desktop funcionava por coincidência — o hero mede mesmo
+> ~100px lá. No celular o hero cai pra 43px, o H2 pra 33px e a pergunta da FAQ
+> pra 16px, mas o desenho continuava sendo o de display: fio de meio pixel,
+> que o telefone não pinta. **Os títulos sumiam.**
+>
+> Hoje o `html` declara `font-optical-sizing:auto` e a página inteira herda.
+> Declarar `"opsz"` em `font-variation-settings` em qualquer regra desliga
+> isso naquele elemento — é propriedade de baixo nível e ela ganha. Se
+> precisar de outro eixo (a Archivo usa `"wdth"`), declare **só** esse.
+>
+> O `opsz` automático resolve a maior parte, mas ele escolhe o *desenho*, não
+> o peso. O que renderiza abaixo de ~22px também subiu pra **600**
+> (`.marca__nome`, `.faq__item summary`, `.area__nome`, `.pilar h3`,
+> `.formulario__titulo`), e o que ficava em 400 subiu pra 500 só até 760px
+> (`.citacao p`, `.menu-movel a`). Nessa faixa, o peso é o que decide se lê
+> ou adivinha.
+
 ---
+
+## As publicações
+
+É a única parte do site que não está nesta pasta. O escritório escreve os
+textos no painel do **Velo Publica** (`codigos/sites-trampo/velo-publica`), e
+as três telas daqui buscam o resultado por HTTP quando carregam.
+
+```
+  index.html § 04     as 3 últimas, em lista
+  publicacoes.html    todas, com filtro por categoria
+  publicacao.html     uma, por ?p=slug
+```
+
+Tudo isso mora em **`js/publicacoes.js`**, e trocar de cliente é mexer em duas
+linhas no topo dele:
+
+```js
+var CONFIG = {
+  api:  'https://publica.velo.app.br',   // onde o servidor está
+  site: 'azevedo-lima'                   // o slug deste cliente lá dentro
+};
+```
+
+Aberto em `localhost`, o próprio arquivo troca a `api` por
+`http://localhost:4100`. Dá pra testar com o servidor rodando na máquina sem
+editar nada — e sem o risco de subir pro ar apontando pra sua casa.
+
+**Se o servidor não responder, a página continua de pé.** A lista é
+substituída por uma frase em português e mais nada quebra: o hero, a estátua,
+o formulário e as perguntas não dependem de rede. Isso é regra, não acaso —
+todo caminho de erro em `publicacoes.js` termina numa frase, nunca num throw.
+
+### O texto vira HTML aqui
+
+O servidor guarda o corpo como texto puro com uma marcação mínima (`##`,
+`**negrito**`, `> citação`, `- lista`, `[link](url)`). Quem transforma isso em
+HTML é `corpoParaHTML()`, em `js/publicacoes.js`.
+
+> **O texto é escapado ANTES de qualquer regra rodar.** Um `<script>` digitado
+> no painel sai como texto na tela. "Veio de alguém autenticado" nunca é
+> motivo para injetar HTML cru — a conta do cliente pode ser a que vazou.
+
+O painel do Velo Publica tem o **mesmo** interpretador, em
+`public/js/comum.js`, para mostrar a prévia. Mexeu num, mexa no outro, senão a
+prévia passa a mentir para quem está escrevendo.
+
+### Sobre "casos vencidos"
+
+O Provimento 205/2021 do CFOAB proíbe divulgar resultado e usar caso de
+cliente como propaganda — é a mesma regra que moldou o resto do texto do site.
+Por isso a categoria não é "casos ganhos": é **decisão comentada**, análise de
+tese e de jurisprudência, sem nome, sem número de processo, sem placar. As
+categorias são configuráveis por cliente no painel; ao criar novas, manter a
+régua.
 
 ## Como as ideias do site funcionam
 
@@ -226,3 +315,8 @@ aparece, e economiza 1,8 MB.
 - **Nada de `clip-path` para revelar elemento.** Quebra o `IntersectionObserver`
   que dispara as animações de entrada. Usar `opacity`/`transform` ou
   `mask-image`, como está.
+- **Dentro de um `<a>`, só `<span>`.** A linha da publicação é montada em JS e
+  chegou a usar `<p class="pub__meta">` lá dentro. `<p>` não é conteúdo de
+  frase: o parser fecha o `<span>` que o envolve antes de abrir o parágrafo, a
+  estrutura desmonta e título e resumo saem colados na mesma linha. Quem faz o
+  empilhamento é o CSS (`display:block`), não a tag.

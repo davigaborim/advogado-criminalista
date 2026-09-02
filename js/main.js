@@ -147,7 +147,10 @@
      O corpo da página vira claro, mas o advogado e o plantão
      seguem escuros. Sem isto o menu some dentro deles.
      ========================================================= */
-  var escuras = [].slice.call(document.querySelectorAll('.hero, .advogado, .plantao'));
+  // A página termina em escuro: contato, perguntas e rodapé são uma faixa só.
+  // O rodapé entrou aqui porque, no fim da rolagem, o topo fixo passa por cima
+  // dele — sem isto o menu volta a ser texto escuro sobre fundo escuro.
+  var escuras = [].slice.call(document.querySelectorAll('.hero, .advogado, .plantao, .perguntas, .rodape'));
 
   function ajustarTopo() {
     if (!topo) return;

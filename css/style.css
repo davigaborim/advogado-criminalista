@@ -44,7 +44,32 @@
 *,*::before,*::after{ box-sizing:border-box; }
 [hidden]{ display:none !important; }
 
-html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+html{
+  -webkit-text-size-adjust:100%;
+  scroll-behavior:smooth;
+
+  /* --------------------------------------------------------------------
+     O EIXO ÓPTICO DA BODONI — não travar, nunca.
+
+     Bodoni Moda é variável no eixo `opsz` (6..96). Os desenhos das duas
+     pontas não são o mesmo desenho em outro corpo: em `opsz 96` o fio fino
+     é o mais fino que a família tem, porque foi pensado pra ser lido a
+     100px; em `opsz 12` esse mesmo fio é engrossado de propósito.
+
+     O CSS daqui travava `font-variation-settings:"opsz" 96` (e 88, 60, 40,
+     26, 22...) em cada título. No desktop dava certo por coincidência — o
+     hero mede mesmo ~100px lá. No celular o hero cai pra 43px, o H2 pra
+     33px e a pergunta da FAQ pra 16px, mas o desenho continuava sendo o de
+     display: fio de meio pixel, que o telefone simplesmente não pinta.
+
+     `font-optical-sizing:auto` (herdado daqui pra página toda) faz o
+     navegador casar o opsz com o tamanho realmente renderizado. Declarar
+     "opsz" em `font-variation-settings` em QUALQUER regra desliga isto
+     naquele elemento — é uma propriedade de baixo nível e ela ganha.
+     Se precisar de outro eixo (a Archivo usa "wdth"), declare só esse.
+     -------------------------------------------------------------------- */
+  font-optical-sizing:auto;
+}
 section[id]{ scroll-margin-top: clamp(64px,9vh,104px); }
 
 body{
@@ -136,7 +161,7 @@ button{ font:inherit; color:inherit; }
 .marca__texto{ display:flex; flex-direction:column; line-height:1.08; }
 .marca__nome{
   font-family:"Bodoni Moda", Georgia, serif;
-  font-size:1.02rem; font-weight:500; letter-spacing:.01em;
+  font-size:1.02rem; font-weight:600; letter-spacing:.01em;
 }
 .marca__sub{
   font-size:.63rem; letter-spacing:.26em; text-transform:uppercase;
@@ -194,6 +219,13 @@ button{ font:inherit; color:inherit; }
 .btn--vazio{ --b: color-mix(in srgb, var(--creme) 45%, transparent); color:var(--creme); }
 .btn--vazio:hover{ color:var(--ink); }
 .btn--vazio::before{ background:var(--creme); }
+
+/* O --vazio é desenhado pro fundo escuro: traço e texto em creme. Sobre a
+   faixa clara ele some. O --tinta é o mesmo botão com o acento da página
+   (ouro no escuro, bronze no claro — o JS interpola). */
+.btn--tinta{ --b: var(--acento); color:var(--acento); }
+.btn--tinta::before{ background:var(--acento); }
+.btn--tinta:hover{ color:var(--gesso); }
 
 .btn--largo{ width:100%; }
 
@@ -313,7 +345,6 @@ body.menu-aberto .marca__sub{ color:var(--gold); }
 
 .hero__titulo{
   font-family:"Bodoni Moda", Georgia, serif;
-  font-variation-settings:"opsz" 96;
   font-weight:500;
   font-size:var(--t-hero);
   line-height:.87;
@@ -416,7 +447,6 @@ body.menu-aberto .marca__sub{ color:var(--gold); }
 .justica__lado{ min-width:0; }
 .justica__titulo{
   font-family:"Bodoni Moda", Georgia, serif;
-  font-variation-settings:"opsz" 60;
   font-weight:500;
   font-size:clamp(1.5rem,2.3vw,2.35rem);
   line-height:1.06;
@@ -443,8 +473,7 @@ body.menu-aberto .marca__sub{ color:var(--gold); }
 }
 .pilar h3{
   font-family:"Bodoni Moda", Georgia, serif;
-  font-variation-settings:"opsz" 24;
-  font-weight:500; font-size:1.06rem;
+  font-weight:600; font-size:1.06rem;
   color:var(--pagina-fg);
   margin-bottom:.3rem;
 }
@@ -463,7 +492,6 @@ body.menu-aberto .marca__sub{ color:var(--gold); }
   position:absolute; left:50%; top:43%; z-index:0;
   transform:translate(-50%,-50%);
   font-family:"Bodoni Moda", Georgia, serif;
-  font-variation-settings:"opsz" 96;
   font-weight:700;
   font-size:clamp(3rem,10.5vw,9.5rem);
   letter-spacing:.06em;
@@ -513,8 +541,7 @@ body.menu-aberto .marca__sub{ color:var(--gold); }
 .area:hover::after{ transform:scaleX(1); }
 .area__nome{
   font-family:"Bodoni Moda", Georgia, serif;
-  font-variation-settings:"opsz" 22;
-  font-weight:500; font-size:1.02rem;
+  font-weight:600; font-size:1.02rem;
   color:var(--pagina-fg);
 }
 .area__ref{
@@ -541,7 +568,6 @@ body.menu-aberto .marca__sub{ color:var(--gold); }
 
 .titulo-grande{
   font-family:"Bodoni Moda", Georgia, serif;
-  font-variation-settings:"opsz" 88;
   font-weight:500;
   font-size:var(--t-h2);
   line-height:.99;
@@ -615,7 +641,6 @@ body.menu-aberto .marca__sub{ color:var(--gold); }
 .advogado__texto{ min-width:0; }
 .advogado__nome{
   font-family:"Bodoni Moda", Georgia, serif;
-  font-variation-settings:"opsz" 96;
   font-weight:500;
   font-size:clamp(2.3rem,5vw,4.6rem);
   line-height:.94;
@@ -636,7 +661,6 @@ body.menu-aberto .marca__sub{ color:var(--gold); }
 }
 .citacao p{
   font-family:"Bodoni Moda", Georgia, serif;
-  font-variation-settings:"opsz" 40;
   font-style:italic; font-weight:400;
   font-size:clamp(1.2rem,2.1vw,1.75rem);
   line-height:1.34;
@@ -658,69 +682,158 @@ body.menu-aberto .marca__sub{ color:var(--gold); }
 .credenciais dd{ color:rgba(239,234,224,.86); }
 
 /* =========================================================
-   4 · DEFESA — as 48 horas e as perguntas, juntas
+   4 · PUBLICAÇÕES — a faixa clara entre as duas escuras
+   As linhas vêm do servidor; o desenho é o mesmo das áreas
+   de atuação (§ 02): fio, nome, referência. Sem cartão, sem
+   sombra — a página inteira é feita de régua e tipo.
    ========================================================= */
-.defesa{
+.publicacoes{
   position:relative;
   padding-block: clamp(70px,10vh,130px) clamp(76px,10vh,130px);
 }
-.defesa__grade{
+.publicacoes__miolo{
   max-width:var(--max); margin-inline:auto;
   padding-inline:var(--gutter);
-  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  gap: clamp(2.2rem,5vw,5.5rem);
-  align-items:start;
 }
 
-.passo{
+.pubs{ border-top:var(--rule) solid var(--pedra); }
+
+.pub{ border-bottom:var(--rule) solid var(--pedra); }
+.pub__link{
   position:relative;
-  display:grid; grid-template-columns:minmax(78px,.15fr) 1fr;
-  column-gap: clamp(1rem,2vw,2rem); row-gap:0;
-  padding: clamp(1.2rem,2.2vw,1.8rem) 0;
-  border-top:var(--rule) solid var(--pedra);
+  display:grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items:start;
+  column-gap: clamp(1.2rem,3vw,2.6rem);
+  padding: clamp(1.3rem,2.5vw,2rem) .2rem clamp(1.3rem,2.5vw,2rem) 0;
+  text-decoration:none; color:inherit;
 }
-.passo__hora{ grid-column:1; grid-row:1 / span 2; }
-.passo h3{ grid-column:2; grid-row:1; }
-.passo p{ grid-column:2; grid-row:2; }
-.passo:last-child{ border-bottom:var(--rule) solid var(--pedra); }
-.passo__hora{
+.pub--capa .pub__link{ grid-template-columns: clamp(96px,13vw,164px) minmax(0,1fr) auto; }
+
+/* o fio de ouro que corre por baixo, igual ao da lista de áreas */
+.pub__link::after{
+  content:""; position:absolute; left:0; right:0; bottom:-1px; height:1px;
+  background:var(--acento);
+  transform:scaleX(0); transform-origin:left;
+  transition:transform .5s var(--ease);
+}
+.pub__link:hover::after,
+.pub__link:focus-visible::after{ transform:scaleX(1); }
+
+.pub__capa{
+  width:100%; aspect-ratio:4/3; object-fit:cover;
+  filter:saturate(.62) contrast(1.05);
+  border:var(--rule) solid var(--pedra);
+}
+/* O conteúdo do <a> é todo span (ver js/publicacoes.js); é aqui que ele
+   vira bloco. Sem isto, título e resumo saem na mesma linha. */
+.pub__texto{ display:block; min-width:0; }
+.pub__titulo,
+.pub__resumo{ display:block; }
+.pub__meta{
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:.15rem;
   font-size:var(--t-micro); letter-spacing:.16em; text-transform:uppercase;
   font-weight:600; font-variation-settings:"wdth" 84;
-  color:var(--bronze);
-  padding-top:.42rem;
-  position:relative;
+  color:var(--acento);
+  margin-bottom:.5rem;
 }
-.passo__hora::before{
-  content:""; position:absolute; left:-1.1rem; top:.62rem;
-  width:5px; height:5px; border-radius:50%;
-  background:var(--gold);
-  transform:scale(0);
-  transition:transform .5s var(--ease) .15s;
-}
-.passo.visivel .passo__hora::before{ transform:scale(1); }
-.passo h3{
-  font-family:"Bodoni Moda", Georgia, serif;
-  font-variation-settings:"opsz" 28;
-  font-weight:500; font-size:clamp(1.16rem,1.7vw,1.55rem);
-  color:var(--grafite); margin-bottom:.45rem;
-}
-.passo p{ color:var(--mudo); max-width:52ch; }
+.pub__meta i{ font-style:normal; opacity:.45; padding-inline:.5em; }
+.pub__meta .pub__min{ color:var(--mudo); opacity:.9; }
 
-.faq{ border-top:var(--rule) solid var(--pedra); }
-.faq__item{ border-bottom:var(--rule) solid var(--pedra); }
+.pub__titulo{
+  font-family:"Bodoni Moda", Georgia, serif;
+  font-weight:500;
+  font-size:clamp(1.22rem,2vw,1.78rem);
+  line-height:1.16;
+  letter-spacing:-.012em;
+  color:var(--grafite);
+  transition:color .3s ease;
+}
+.pub__link:hover .pub__titulo{ color:var(--bronze); }
+.pub__resumo{
+  margin-top:.5rem;
+  color:var(--mudo);
+  max-width:62ch;
+  font-size:.955rem; line-height:1.58;
+}
+
+.pub__seta{
+  flex:none; align-self:center;
+  width:26px; height:10px;
+  color:var(--acento);
+  transition:transform .45s var(--ease);
+}
+.pub__link:hover .pub__seta{ transform:translateX(6px); }
+
+/* carregando / vazio / servidor fora do ar */
+.pubs__estado{
+  padding: clamp(1.6rem,3vw,2.4rem) 0;
+  color:var(--mudo);
+  font-size:.95rem;
+  border-top:var(--rule) solid var(--pedra);
+}
+.pubs__estado[hidden]{ display:none !important; }
+
+.publicacoes__rodape{ margin-top: clamp(1.8rem,3.4vw,2.8rem); }
+
+/* =========================================================
+   6 · PERGUNTAS — fecham a página, ainda no escuro do contato
+   Cabeça presa à esquerda, as seis perguntas correndo à direita.
+   ========================================================= */
+.perguntas{
+  position:relative;
+  background:var(--ink);
+  color:#EFEAE0;
+  overflow:hidden;
+}
+/* o contato termina em escuro e as perguntas continuam nele: um fio de
+   ouro no topo é o que separa os dois sem abrir uma emenda de cor. */
+.perguntas::before{
+  content:""; position:absolute; inset:0 0 auto; height:1px;
+  background:linear-gradient(to right,
+    transparent, rgba(201,167,92,.34) 22%, rgba(201,167,92,.34) 78%, transparent);
+}
+.perguntas__interno{
+  position:relative;
+  max-width:var(--max); margin-inline:auto;
+  padding: clamp(70px,10vh,120px) var(--gutter) clamp(80px,11vh,140px);
+  display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+  gap: clamp(2rem,6vw,6rem);
+  align-items:start;
+}
+.perguntas__cabeca{
+  position:sticky;
+  top: clamp(88px,13vh,132px);
+}
+.perguntas .titulo-grande{
+  color:#FCFAF6;
+  /* menor que os outros H2: aqui o título divide a largura com a coluna das
+     perguntas, e no tamanho cheio "O que perguntam" quebrava em duas linhas
+     antes do <br> que já existe no HTML — três linhas para quatro palavras. */
+  font-size: clamp(1.95rem,3.4vw,3.2rem);
+}
+.perguntas .lead{ color:var(--creme); max-width:34ch; }
+
+/* =========================================================
+   AS PERGUNTAS EM SI (acordeão)
+   ========================================================= */
+.faq{ border-top:var(--rule) solid rgba(239,234,224,.18); }
+.faq__item{ border-bottom:var(--rule) solid rgba(239,234,224,.18); }
 .faq__item summary{
   display:flex; align-items:center; justify-content:space-between; gap:1.5rem;
   padding: clamp(1.05rem,1.8vw,1.45rem) 0;
   cursor:pointer; list-style:none;
   font-family:"Bodoni Moda", Georgia, serif;
-  font-variation-settings:"opsz" 26;
-  font-weight:500;
+  /* 600, e não 500: no celular esta linha cai pra 16px, e é justamente aí
+     que a Bodoni fica delicada demais mesmo com o opsz certo. */
+  font-weight:600;
   font-size:clamp(1.02rem,1.55vw,1.3rem);
-  color:var(--grafite);
+  line-height:1.3;
+  color:#F4EFE6;
   transition:color .3s ease;
 }
 .faq__item summary::-webkit-details-marker{ display:none; }
-.faq__item summary:hover{ color:var(--bronze); }
+.faq__item summary:hover{ color:var(--gold-claro); }
 .faq__item summary::after{
   content:""; flex:none;
   width:14px; height:14px;
@@ -732,10 +845,147 @@ body.menu-aberto .marca__sub{ color:var(--gold); }
 .faq__item[open] summary::after{ transform:rotate(90deg); background-size:100% 1.5px, 0 0; }
 .faq__resposta{ overflow:hidden; }
 .faq__resposta p{
-  color:var(--mudo);
+  color:rgba(239,234,224,.72);
   max-width:70ch;
   padding-bottom: clamp(1.2rem,2vw,1.7rem);
   padding-right: clamp(0px,3vw,2.4rem);
+}
+
+/* =========================================================
+   PÁGINAS INTERNAS — publicacoes.html e publicacao.html
+
+   Não têm hero, não têm 3D e não têm a seção .justica que guia a
+   virada de cor. Sem .justica, calcularProgresso() em js/main.js
+   devolve 1 e a página nasce já clara — que é exatamente o que se
+   quer aqui. Nada a configurar; só não remova a div .fundo.
+   ========================================================= */
+.pagina{
+  padding-top: clamp(110px,17vh,190px);
+  padding-bottom: clamp(70px,10vh,120px);
+}
+.pagina__cabeca,
+.pagina__miolo,
+.migalhas--leitura{
+  max-width:var(--max); margin-inline:auto;
+  padding-inline:var(--gutter);
+}
+.pagina__cabeca{ margin-bottom: clamp(2.2rem,4.4vw,3.6rem); }
+.pagina__cabeca .titulo-grande{ margin-top:.4rem; }
+
+.migalhas{
+  display:flex; align-items:center; gap:.15rem;
+  font-size:var(--t-micro); letter-spacing:.2em; text-transform:uppercase;
+  font-weight:600; font-variation-settings:"wdth" 88;
+  color:var(--acento);
+}
+.migalhas i{ font-style:normal; opacity:.45; padding-inline:.55em; }
+.migalhas a{ text-decoration:none; opacity:.72; transition:opacity .25s ease; }
+.migalhas a:hover{ opacity:1; }
+.migalhas span{ color:var(--mudo); }
+.migalhas--leitura{ margin-bottom: clamp(1.6rem,3vw,2.4rem); }
+
+/* filtro por categoria — pílulas de fio, sem preenchimento */
+.filtros{
+  display:flex; flex-wrap:wrap; gap:.5rem;
+  margin-bottom: clamp(1.6rem,3vw,2.4rem);
+}
+.filtro{
+  border:var(--rule) solid color-mix(in srgb, var(--acento) 40%, transparent);
+  background:transparent;
+  padding:.5rem 1rem; min-height:38px;
+  font-size:.7rem; letter-spacing:.14em; text-transform:uppercase;
+  font-weight:600; font-variation-settings:"wdth" 88;
+  color:var(--acento); cursor:pointer;
+  transition:background-color .3s ease, color .3s ease, border-color .3s ease;
+}
+.filtro:hover{ border-color:var(--acento); }
+.filtro--ativo{ background:var(--acento); border-color:var(--acento); color:var(--gesso); }
+
+/* =========================================================
+   O ARTIGO — uma coluna, medida de leitura, nada mais
+   ========================================================= */
+.artigo,
+.pagina--leitura .pubs__estado{
+  max-width: 74ch;
+  margin-inline:auto;
+  padding-inline:var(--gutter);
+}
+.pagina--leitura .pubs__estado{ border-top:0; }
+.artigo__cabeca{ margin-bottom: clamp(1.8rem,3.4vw,2.8rem); }
+.artigo__titulo{
+  font-family:"Bodoni Moda", Georgia, serif;
+  font-weight:500;
+  font-size: clamp(2rem,4.4vw,3.5rem);
+  line-height:1.02;
+  letter-spacing:-.018em;
+  color:var(--grafite);
+  margin-top:.5rem;
+}
+.artigo__olho{
+  margin-top: clamp(1rem,1.8vw,1.5rem);
+  font-size:var(--t-lead);
+  color:var(--mudo);
+}
+.artigo__autor{
+  margin-top:1.1rem; padding-top:1.1rem;
+  border-top:var(--rule) solid var(--pedra);
+  font-size:var(--t-micro); letter-spacing:.18em; text-transform:uppercase;
+  font-weight:600; font-variation-settings:"wdth" 86;
+  color:var(--acento);
+}
+.artigo__capa{ margin: clamp(1.8rem,3.4vw,2.8rem) 0; }
+.artigo__capa img{
+  width:100%; aspect-ratio:16/9; object-fit:cover;
+  filter:saturate(.68) contrast(1.05);
+  border:var(--rule) solid var(--pedra);
+}
+
+.artigo__corpo{ color:var(--grafite); }
+.artigo__corpo > * + *{ margin-top:1.15rem; }
+.artigo__corpo p{ color:color-mix(in srgb, var(--grafite) 82%, transparent); }
+.artigo__corpo h2,
+.artigo__corpo h3{
+  font-family:"Bodoni Moda", Georgia, serif;
+  font-weight:500; line-height:1.14;
+  color:var(--grafite);
+  margin-top: clamp(2rem,3.6vw,2.8rem);
+}
+.artigo__corpo h2{ font-size:clamp(1.42rem,2.4vw,2rem); }
+.artigo__corpo h3{ font-size:clamp(1.18rem,1.8vw,1.45rem); font-weight:600; }
+.artigo__corpo a{ color:var(--bronze); text-underline-offset:.22em; }
+.artigo__corpo ul,
+.artigo__corpo ol{ padding-left:1.3rem; color:color-mix(in srgb, var(--grafite) 82%, transparent); }
+.artigo__corpo ul{ list-style:none; }
+.artigo__corpo ul li{ position:relative; }
+.artigo__corpo ul li::before{
+  content:""; position:absolute; left:-1.1rem; top:.72em;
+  width:5px; height:5px; border-radius:50%; background:var(--acento);
+}
+.artigo__corpo ol{ list-style:decimal; }
+.artigo__corpo li + li{ margin-top:.4rem; }
+.artigo__corpo blockquote{
+  margin: clamp(1.8rem,3vw,2.4rem) 0;
+  padding-left: clamp(1.1rem,2vw,1.6rem);
+  border-left:2px solid var(--gold);
+}
+.artigo__corpo blockquote p{
+  font-family:"Bodoni Moda", Georgia, serif;
+  font-style:italic; font-weight:400;
+  font-size:clamp(1.14rem,1.9vw,1.5rem);
+  line-height:1.36;
+  color:var(--grafite);
+}
+
+.artigo__rodape{
+  margin-top: clamp(2.6rem,5vw,4rem);
+  padding-top: clamp(1.5rem,2.6vw,2.2rem);
+  border-top:var(--rule) solid var(--pedra);
+}
+.artigo__aviso{
+  font-size:.85rem; line-height:1.55;
+  color:var(--mudo);
+  max-width:60ch;
+  margin-bottom: clamp(1.4rem,2.4vw,2rem);
 }
 
 /* =========================================================
@@ -769,7 +1019,6 @@ body.menu-aberto .marca__sub{ color:var(--gold); }
   display:inline-block;
   margin-top: clamp(1.8rem,3.4vw,2.8rem);
   font-family:"Bodoni Moda", Georgia, serif;
-  font-variation-settings:"opsz" 96;
   font-weight:400;
   font-size:clamp(2.3rem,5.6vw,4.6rem);
   line-height:1;
@@ -816,8 +1065,7 @@ body.menu-aberto .marca__sub{ color:var(--gold); }
 }
 .formulario__titulo{
   font-family:"Bodoni Moda", Georgia, serif;
-  font-variation-settings:"opsz" 20;
-  font-size:1.05rem; color:#EFEAE0;
+  font-weight:600; font-size:1.05rem; color:#EFEAE0;
   padding-bottom:1.4rem; margin-bottom:1.6rem;
   border-bottom:var(--rule) solid rgba(239,234,224,.14);
 }
@@ -956,8 +1204,12 @@ body.menu-aberto .marca__sub{ color:var(--gold); }
 
   .advogado__interno{ grid-template-columns:1fr; }
   .advogado__foto img{ aspect-ratio:4/5; object-position:56% 24%; }
-  .defesa__grade{ grid-template-columns:1fr; }
   .plantao__interno{ grid-template-columns:1fr; }
+
+  /* a cabeça das perguntas deixa de ser coluna presa e vira título em cima */
+  .perguntas__interno{ grid-template-columns:1fr; }
+  .perguntas__cabeca{ position:static; }
+  .perguntas .lead{ max-width:52ch; }
 }
 
 @media (max-width:760px){
@@ -969,10 +1221,35 @@ body.menu-aberto .marca__sub{ color:var(--gold); }
   .marca-dagua{ font-size:clamp(2.4rem,15vw,5rem); }
 }
 
+/* --------------------------------------------------------------------
+   TELA PEQUENA: MAIS PESO NA BODONI
+
+   `font-optical-sizing:auto` resolve a maior parte, mas ele escolhe o
+   DESENHO, não o peso — e há duas peças que ficam em 400 no desktop
+   porque lá elas medem 28 e 42px. No telefone caem pra 19 e 30px, e
+   nesse tamanho o 400 da Bodoni ainda é fio de cabelo. Não é uma
+   correção estética: é a diferença entre ler e adivinhar.
+
+   Só até 760px — acima disso os tamanhos originais voltam a fazer
+   sentido e o peso maior engorda o desenho à toa.
+   -------------------------------------------------------------------- */
+@media (max-width:760px){
+  .citacao p{ font-weight:500; }      /* 19px em itálico, o pior caso da página */
+  .menu-movel a{ font-weight:500; }   /* 30px sobre o preto do menu cheio */
+  .justica__titulo{ font-weight:600; }
+}
+
 @media (max-width:620px){
-  .passo{ grid-template-columns:1fr; gap:.5rem; }
-  .passo__hora::before{ display:none; }
   .credenciais > div{ grid-template-columns:1fr; gap:.3rem; }
+
+  /* a linha da publicação: capa em cima, texto embaixo, seta fora */
+  .pub--capa .pub__link,
+  .pub__link{ grid-template-columns:1fr; row-gap:.9rem; }
+  .pub--capa .pub__capa{ max-width:min(100%,320px); }
+  .pub__seta{ display:none; }
+  /* categoria + data já enchem a linha; o tempo de leitura empurrava pra
+     uma segunda linha só pra ele */
+  .pub__min{ display:none; }
   .rodape__fim{ flex-direction:column; }
   .hero__rodape{ flex-direction:column; align-items:flex-start; gap:.7rem; }
   .area{ flex-direction:column; gap:.1rem; align-items:flex-start; }
